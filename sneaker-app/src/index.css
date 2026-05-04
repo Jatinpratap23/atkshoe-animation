@@ -1,0 +1,307 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;600;700&family=Orbitron:wght@400;700&display=swap');
+
+/* ─── Reset ──────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --gold:     #d4af37;
+  --gold-dim: rgba(212,175,55,0.35);
+  --bg:       #060608;
+}
+
+html { scroll-behavior: auto; }
+
+body {
+  background: var(--bg);
+  color: #fff;
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+}
+
+/* ─── Fixed background scene ─────────────────────────────────────────── */
+.bg-scene {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 100% 100% at 50% 50%,
+    transparent 35%,
+    rgba(0,0,0,0.5) 68%,
+    rgba(0,0,0,0.88) 100%
+  );
+}
+
+.spotlight-top {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 65% 45% at 50% -5%,
+    rgba(255,255,255,0.12) 0%,
+    transparent 70%
+  );
+}
+
+.golden-haze {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 75% 60% at 50% 52%,
+    rgba(212,175,55,0.17) 0%,
+    transparent 70%
+  );
+  transition: opacity 0.3s ease;
+}
+
+.floor-reflect {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 55%;
+  height: 20%;
+  background: radial-gradient(
+    ellipse 100% 100% at 50% 100%,
+    rgba(212,175,55,0.28) 0%,
+    transparent 70%
+  );
+  filter: blur(16px);
+  transition: opacity 0.5s ease;
+}
+
+/* ─── Particles ──────────────────────────────────────────────────────── */
+.particles-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.pt {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.55);
+  bottom: -4px;
+  animation: pt-rise var(--dur) var(--delay) linear infinite;
+}
+
+.pt--gold {
+  background: var(--gold);
+  box-shadow: 0 0 5px 2px rgba(212,175,55,0.55);
+}
+
+@keyframes pt-rise {
+  0%   { transform: translateY(102vh) translateX(0)          scale(0.2); opacity: 0; }
+  8%   { opacity: 1; }
+  92%  { opacity: 0.85; }
+  100% { transform: translateY(-5vh)  translateX(var(--drift)) scale(1);  opacity: 0; }
+}
+
+/* ─── Debris shards ──────────────────────────────────────────────────── */
+.debris-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.debris {
+  position: absolute;
+  border-radius: 2px;
+  background: linear-gradient(135deg, rgba(212,175,55,0.55), rgba(255,255,255,0.2));
+  box-shadow: 0 0 4px rgba(212,175,55,0.35);
+  animation: debris-float var(--dur) var(--delay) ease-in-out infinite alternate;
+  transform: rotate(var(--angle));
+}
+
+@keyframes debris-float {
+  0%   { transform: rotate(var(--angle))              translateY(0);    opacity: 0.15; }
+  50%  { opacity: 0.85; }
+  100% { transform: rotate(calc(var(--angle) + 28deg)) translateY(-32px); opacity: 0.1; }
+}
+
+/* ─── Scroll driver ──────────────────────────────────────────────────── */
+.scroll-driver {
+  height: 800vh;
+  position: relative;
+  z-index: 3;
+}
+
+/* ─── Sticky stage ───────────────────────────────────────────────────── */
+.sticky-stage {
+  position: sticky;
+  top: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Scanlines overlay */
+.sticky-stage::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 2px,
+    rgba(0,0,0,0.035) 2px,
+    rgba(0,0,0,0.035) 4px
+  );
+  pointer-events: none;
+  z-index: 20;
+}
+
+/* Corner brand stamp */
+.sticky-stage::before {
+  content: 'ANTIGRAVITY × SNEAKER LAB';
+  position: absolute;
+  top: 26px;
+  right: 38px;
+  font-family: 'Orbitron', monospace;
+  font-size: 9px;
+  letter-spacing: 0.26em;
+  color: rgba(255,255,255,0.16);
+  pointer-events: none;
+  z-index: 25;
+}
+
+/* ─── Sneaker ─────────────────────────────────────────────────────────── */
+.sneaker-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  will-change: transform;
+}
+
+.rim-halo {
+  position: absolute;
+  inset: -18%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(212,175,55,0.2) 0%, transparent 68%);
+  filter: blur(30px);
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.sneaker-img {
+  display: block;
+  max-width: min(78vw, 700px);
+  max-height: 70vh;
+  object-fit: contain;
+  position: relative;
+  z-index: 1;
+  will-change: filter;
+  user-select: none;
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+
+/* ─── HUD ─────────────────────────────────────────────────────────────── */
+.hud {
+  position: absolute;
+  bottom: 108px;
+  left: 52px;
+  z-index: 15;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.hud__stage {
+  font-family: 'Orbitron', monospace;
+  font-size: clamp(10px, 1.35vw, 15px);
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  color: var(--gold);
+  text-shadow: 0 0 14px var(--gold-dim);
+}
+
+.hud__sub {
+  font-size: clamp(9px, 1.05vw, 12px);
+  font-weight: 300;
+  letter-spacing: 0.12em;
+  color: rgba(255,255,255,0.42);
+}
+
+.hud__frame {
+  font-family: 'Orbitron', monospace;
+  font-size: clamp(8px, 0.85vw, 10px);
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  color: rgba(255,255,255,0.2);
+  margin-top: 7px;
+}
+
+/* ─── Progress bar ────────────────────────────────────────────────────── */
+.progress-track {
+  position: absolute;
+  bottom: 52px;
+  left: 52px;
+  right: 52px;
+  height: 1.5px;
+  background: rgba(255,255,255,0.07);
+  border-radius: 2px;
+  z-index: 15;
+  overflow: visible;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, rgba(212,175,55,0.45), var(--gold));
+  border-radius: 2px;
+  transition: width 0.06s linear;
+}
+
+.progress-dot {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%) translateX(-50%);
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 10px 4px rgba(212,175,55,0.65);
+  transition: left 0.06s linear;
+}
+
+/* ─── Scroll hint ─────────────────────────────────────────────────────── */
+.scroll-hint {
+  position: absolute;
+  bottom: 72px;
+  right: 52px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Orbitron', monospace;
+  font-size: 9px;
+  letter-spacing: 0.22em;
+  color: rgba(255,255,255,0.28);
+  z-index: 15;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+.scroll-hint__line {
+  display: block;
+  width: 1px;
+  height: 38px;
+  background: linear-gradient(to bottom, transparent, rgba(212,175,55,0.65));
+  animation: hint-pulse 2s ease-in-out infinite;
+}
+
+@keyframes hint-pulse {
+  0%, 100% { opacity: 0.3; transform: scaleY(0.65) translateY(0); }
+  50%       { opacity: 1;   transform: scaleY(1)    translateY(7px); }
+}
